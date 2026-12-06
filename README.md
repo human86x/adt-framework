@@ -23,11 +23,27 @@ Founded in 1980 as an information systems engineering consultancy, ADT has evolv
 
 ---
 
-## 2. Three Dimensions of Governance
+## 2. Authorship and Development
+
+**Founder and Principal Architect — Paul Sheridan**
+
+Paul Sheridan established ADT's original vision, concepts, governance philosophy and architectural specifications, drawing on several decades of experience in systems engineering, automation and IT governance. He continues to provide conceptual and technical direction, evaluating and validating the developing framework against its intended architecture and governance principles.
+
+**Early Technical Contributor — Evgeny Skripachenko**
+
+Evgeny Skripachenko made an important early technical contribution, bringing engineering knowledge, practical insight and initiative to the development and implementation of ADT. His work helped translate the documented architecture into working components and advance the transition towards an AI-driven framework, including the early Human Intent to Governed Outcome prototype. His contribution is warmly acknowledged and appreciated.
+
+**AI-Assisted Development**
+
+Autonomous AI systems have also contributed to the development of ADT, supporting research, analysis, technical development, evaluation and documentation. Their use reflects the principles being developed within ADT itself: autonomous capabilities can contribute to the achievement of human-defined objectives, while architectural direction, governance, validation and accountability remain with human authority.
+
+---
+
+## 3. Three Dimensions of Governance
 
 ADT brings together three complementary dimensions. The **Five Outcomes** define WHAT effective governance should achieve. The **Seven Stages** define HOW human intent progresses to governed execution. The **Five Pillars** — jointly the **Capability Governance Architecture (CGA)** — provide the technical mechanisms that make the whole thing enforceable, traceable and auditable.
 
-### 2.1 Five Outcomes
+### 3.1 Five Outcomes
 
 1. **Direction**
 2. **Performance**
@@ -37,7 +53,7 @@ ADT brings together three complementary dimensions. The **Five Outcomes** define
 
 These are not aspirations or post-hoc checks. They are properties the architecture must actively support. Where a governance approach leaves any of them materially unaddressed, the resulting agent system has a corresponding governance weakness.
 
-### 2.2 Seven Stages
+### 3.2 Seven Stages
 
 A continuous chain from human intent to autonomous delivery:
 
@@ -49,7 +65,7 @@ A continuous chain from human intent to autonomous delivery:
 6. **Traceability** — every action remains accountable and auditable, traceable back to approved intent and specifications.
 7. **Autonomous delivery** — AI agents can design, build and operate systems without requiring humans to write the underlying code, while remaining subject to the specifications, permissions and controls established by the framework.
 
-### 2.3 Five Pillars — Capability Governance Architecture (CGA)
+### 3.3 Five Pillars — Capability Governance Architecture (CGA)
 
 The Five Pillars are the technical mechanisms through which the Seven-Stage governance model is enforced and evidenced in execution. Together they form the **Capability Governance Architecture (CGA)**.
 
@@ -61,7 +77,7 @@ The Five Pillars are the technical mechanisms through which the Seven-Stage gove
 
 Together, these mechanisms form a coherent governance architecture in which **intent, specification, authority, execution and evidence remain connected**.
 
-### 2.4 Configurable Roles
+### 3.4 Configurable Roles
 
 Work is organised around configurable, structurally enforced roles. Each project defines its own roles and jurisdictions to match its domain — a software project might use Engineers, Architects and DevOps; a publishing project might define Editors, Writers and Designers. What remains constant is the enforcement model: every role operates within a defined jurisdiction enforced by DTCP. An agent cannot act outside its boundaries, regardless of the domain.
 
@@ -75,32 +91,32 @@ The ADT Framework itself — which governs its own development — uses the foll
 
 ---
 
-## 3. Structural Enforcement
+## 4. Structural Enforcement
 
 DTCP replaces honour-system prompts with **OS-level privilege separation**.
 
-### 3.1 Three-User Privilege Model
+### 4.1 Three-User Privilege Model
 
 - **HUMAN (`human`)** — full access; root of trust. Approves specs and configures the forge.
 - **AGENT (`agent`)** — restricted OS user. Read-only project access. Must route all writes through the DTCP service.
 - **DTCP (`dtcp`)** — privileged worker. Validates agent requests, executes authorised ones, and logs each atomically to the ADS.
 
-### 3.2 Tiered Path Protections
+### 4.2 Tiered Path Protections
 
 - **Tier 1 — Sovereign (human-only):** Config, Constitution, Master Plan. Changes go through **Sovereign Change Requests (SCR)** requiring explicit human authorisation.
 - **Tier 2 — Constitutional (elevated):** Core enforcement logic. Requires dedicated hardening spec.
 - **Tier 3 — Operational (standard):** Application code and assets.
 
-### 3.3 Multi-Project Isolation
+### 4.3 Multi-Project Isolation
 
 - **Forge:** the ADT Framework itself. Tier 1/Tier 2 protections and Shatterglass emergency override.
 - **Governed (External Projects):** tenant projects — web apps, embedded systems, publishing workflows. Operate at Tier 3 with isolated `_cortex/` directories and DTCP instances.
 
 ---
 
-## 4. Command Line Interface (`adt`)
+## 5. Command Line Interface (`adt`)
 
-### 4.1 Quick Start
+### 5.1 Quick Start
 
 ```bash
 git clone https://github.com/human86x/adt-framework.git
@@ -111,7 +127,7 @@ cd adt-framework
 adt init /path/to/your/project --detect
 ```
 
-### 4.2 Core Commands
+### 5.2 Core Commands
 
 | Command | Description |
 |---------|-------------|
@@ -123,19 +139,19 @@ adt init /path/to/your/project --detect
 
 ---
 
-## 5. Security & Defence in Depth
+## 6. Security & Defence in Depth
 
-### 5.1 Agent Sandboxing
+### 6.1 Agent Sandboxing
 
 Agents are restricted via application-layer hook sandboxing and OS-level namespace isolation using `bwrap` (bubblewrap) to block unauthorised network egress and filesystem traversal. This is the operational instantiation of the **Agent Isolation** pillar.
 
-### 5.2 The Shatterglass Protocol
+### 6.2 The Shatterglass Protocol
 
 A fail-safe for emergency maintenance. If DTCP itself breaks, the human can activate Shatterglass to temporarily bypass DTCP and repair the framework. The window is time-limited and every action within it is logged with elevated visibility.
 
 ---
 
-## 6. Architecture
+## 7. Architecture
 
 ```
 ┌───────────────────────────────────────────┐
@@ -160,13 +176,13 @@ A fail-safe for emergency maintenance. If DTCP itself breaks, the human can acti
 
 ---
 
-## 7. Open and Accessible
+## 8. Open and Accessible
 
 ADT is licensed under **AGPL-3.0**, making governed AI freely accessible to individuals and organisations of any size. The framework provides the governance foundation, technical architecture and reference implementations needed for transparent evaluation, collaborative development and responsible adoption.
 
 The current release establishes an operational framework while inviting community engagement and feedback. Performance and optimisation will continue to evolve as the platform develops.
 
-## 8. Proving Ground
+## 9. Proving Ground
 
 ADT governs its own development — **recursive self-governance through structural enforcement**. Every commit, spec and task in this repository was mediated by ADT's own DTCP engine and logged to its own ADS.
 
@@ -174,7 +190,7 @@ ADT is also being proven through [OceanPulse](https://oceanpulse.pt) — an auto
 
 ---
 
-## 9. Industry 6.0
+## 10. Industry 6.0
 
 If continued research and large-scale deployment validate the architecture, ADT has the potential to become a foundational enabling technology for **Industry 6.0** — an industrial evolution defined not simply by autonomous intelligence, but by autonomous intelligence operating within transparent, accountable and human-governed boundaries.
 
